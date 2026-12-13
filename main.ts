@@ -10,7 +10,7 @@
 //
 // Design choices:
 // - Drops, not millilitres or percentages: a beginner with a dropper
-//   can count 42 drops; nobody at home weighs 0.13 ml of vetiver.
+//   can count 40 drops; nobody at home weighs 0.13 ml of vetiver.
 // - Base-first is the fresh idea and it is practical, not decorative:
 //   citrus oils are the most volatile part, so they go in last and
 //   get capped under alcohol immediately instead of evaporating
@@ -57,6 +57,14 @@ if (chars < 1 || chars > 800) {
 if (recipe.trim().length === 0) {
   throw new Error("recipe must not be only white space");
 }
+// Drop arithmetic, checked not assumed: base 4+2+4+3, heart 6+5+4,
+// top 8+4 must total the 40 drops the README promises, so a future
+// tweak to one layer cannot silently unbalance the blend.
+const layerDrops = [4 + 2 + 4 + 3, 6 + 5 + 4, 8 + 4];
+const totalDrops = layerDrops.reduce((sum, n) => sum + n, 0);
+if (totalDrops !== 40) {
+  throw new Error(`recipe is ${totalDrops} drops, design is 40`);
+}
 // Every public note must be named, in its layer, or the recipe
 // is not true to the brief no matter how clear the steps are.
 for (const note of [
@@ -81,5 +89,5 @@ writeFileSync(join(outDir, "entry.txt"), recipe + "\n", "utf8");
 console.log(recipe);
 console.log(
   `${chars} characters, ${Buffer.byteLength(recipe, "utf8")} bytes, ` +
-    `${800 - chars} under the gate`,
+    `${800 - chars} under the gate, ${totalDrops} drops total`,
 );

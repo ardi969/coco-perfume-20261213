@@ -19,7 +19,7 @@ white musk at the base.
 The idea of its own is building base-first: citrus oils are the most
 volatile part of the blend, so they go in last and are capped under
 alcohol immediately instead of evaporating while the slower base oils
-are measured. Quantities are in drops (42 total) because a beginner
+are measured. Quantities are in drops (40 total) because a beginner
 with a dropper can count drops; nobody at home weighs 0.13 ml of
 vetiver. Bergamot FCF is specified because ordinary bergamot is
 phototoxic on sun-exposed skin. Rest is 48 hours, not weeks of
